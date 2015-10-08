@@ -9,7 +9,7 @@
 * Rebuild and fix/update any changes in the API, use FMOD's [release notes](http://www.fmod.org/files/studio_api_revision.txt) in the process
 
 ## Fix new/changed enums
-* Run through the sample applications and examine the exceptions thrown on mismatched enums
+* Run through the sample applications and examine the exceptions thrown on mismatched enums (see documentation on EquivalentEnumAttribute [here](https://github.com/martindevans/SupersonicSound/wiki/Development-Notes:-EquivalentEnumAttribute))
 * Fix the enums by adding/updating/deleting the SSS enums to match the FMOD wrapper, copy/paste the summary description as well
 
 ## Update Repository
