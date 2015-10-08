@@ -10,6 +10,7 @@ enum OUTPUTTYPE
 //C# enum
 public enum OutputType
 {
+    // Copy the value from the FMOD enum to ensure casting works
     AutoDetect  = OUTPUTTYPE.AUTODETECT
 }
 ```
@@ -30,3 +31,22 @@ Some enums will have values which you do *not* want to include in SupersonicSoun
   "MAX"       // Denotes the last item in the enum, don't need this
 )]
 ```
+
+### Casting Values
+
+Naturally within the wrapper you must frequently cast back to the underlying FMOD enum. Since the enum values are exactly the same you *could* just cast directly:
+
+```
+OutputType sss = OutputType.AutoDetect;
+OUTPUTTYPE fmod = (OUTPUTTYPE)sss;
+```
+
+However this is error prone, if you cast to the wrong enum type nothing is guaranteed to break and you will likely only get subtle errors later on. Instead you can use the equivalent enum system for casting too:
+
+```
+OutputType sss = OutputType.AutoDetect;
+OUTPUTTYPE fmod = EquivalentEnum<OutputType, OUTPUTTYPE>.Cast(sss);
+//      Type we are casting from ^           ^ Type we are casting to
+```
+
+In release mode this just evaluates to a simple cast. However in debug mode this performs extra checks to ensure that what you're casting to and from are valid (i.e. that one of the two types has an EquivalentEnum attribute which indicates equivalence with the other type).
