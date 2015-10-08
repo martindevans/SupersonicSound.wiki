@@ -1,0 +1,16 @@
+# How to upgrade SSS to use a new version of FMOD
+
+## Download new FMOD Installer
+* Download and run the latest Windows installer (For example  [this](http://www.fmod.org/download/fmodstudio/api/Win/fmodstudioapi10700win-installer.exe), _requires login_).
+* Copy `fmod.cs`, `fmod_dsp.cs` and `fmod_errors.cs` from `C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\lowlevel\inc` to `<project root>\SupersonicSound\Wrapper\Fmod`
+* Copy `fmod_studio.cs` from `C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\studio\inc` to `<project root>\SupersonicSound\Wrapper\Fmod`
+
+## Update SSS project
+* Rebuild and fix/update any changes in the API, use FMOD's [release notes](http://www.fmod.org/files/studio_api_revision.txt) in the process
+
+## Fix new/changed enums
+* Run through the sample applications and examine the exceptions thrown on mismatched enums
+* Fix the enums by adding/updating/deleting the SSS enums to match the FMOD wrapper, copy/paste the summary description as well
+
+## Update Repository
+* Create issue in GitHub and submit Pull Request
