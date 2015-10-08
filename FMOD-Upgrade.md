@@ -7,6 +7,7 @@
 
 ## Update SSS project
 * Rebuild and fix/update any changes in the API, use FMOD's [release notes](http://www.fmod.org/files/studio_api_revision.txt) in the process
+* Ask FMOD support for clarity on changes if necessary, they have been very helpful so far. It is possible they have mistakes in the wrapper itself, it's not their primary API. They have accepted our suggestions in the past.
 
 ## Fix new/changed enums
 * Run through the sample applications and examine the exceptions thrown on mismatched enums (see documentation on EquivalentEnumAttribute [here](https://github.com/martindevans/SupersonicSound/wiki/Development-Notes:-EquivalentEnumAttribute))
