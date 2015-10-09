@@ -15,7 +15,7 @@ public enum OutputType
 }
 ```
 
-SupersonicSound includes an enum to help do this task; *EquivalentEnumAttribute*. The EquivalentEnumAttribute indicates that two enums should have all the same members, when SSS is loaded (with a debug build) it will check all types decorated with this attribute and throw an exception indicating a programmer error. This is particularly useful when upgrading FMOD - any new enum values included in FMOD will cause all tests to fail until enums are updated correctly.
+SupersonicSound includes an attribute to help do this task; *EquivalentEnumAttribute*. The EquivalentEnumAttribute indicates that two enums should have all the same members, when SSS is loaded (with a debug build) it will check all types decorated with this attribute and throw an exception indicating a programmer error. This is particularly useful when upgrading FMOD - any new enum values included in FMOD will cause all tests to fail until enums are updated correctly.
 
 ### Ignoring Values
 
